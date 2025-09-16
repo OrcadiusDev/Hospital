@@ -1,8 +1,18 @@
+    import java.time.LocalDateTime;
+        import java.util.InputMismatchException;
     import java.util.Scanner; 
+    
+
     public class sistema {
 
     Scanner teclado = new Scanner(System.in);
     
+
+
+
+
+
+
 
     public void  Menu(){
         int opcao;
@@ -12,8 +22,7 @@ System.out.println("1 - Cadastrar Paciente");
 System.out.println("2 - Chamar proximo Paciente");
 System.out.println("3 - Excluir ultimo Cadastro");
 System.out.println("4 - Exibir relatorio de dados");
-System.out.println("5 - Adicionar Doutor(a) ao plantão");
-System.out.println("6 - Fechar programa");
+System.out.println("5 - Fechar programa");
 opcao = teclado.nextInt();
 
         switch (opcao){
@@ -25,7 +34,7 @@ opcao = teclado.nextInt();
                 
                 break;
         case 3:
-            
+               break;
         
         case 4:
              
@@ -33,14 +42,13 @@ opcao = teclado.nextInt();
         case 5: 
                 break;
 
-        case 6: 
-                break; 
+        
 
 
         default:
         System.out.println("Opcao invalida, tente novamente");
         }
-        }while(opcao != 6);   
+        }while(opcao != 5);   
         
 
 
@@ -49,26 +57,45 @@ opcao = teclado.nextInt();
 
 
         public void iniciarDoutor(){
-             System.out.println("Insira seu nome completo: " );
-             String Doutor = teclado.nextLine();
-             System.out.println("Insira seu ID Medico: " );
-            String IDdoutor = teclado.nextLine();
+             
 
             
         }
 
 
         public void Cadastrar(){
+         
         System.out.println("Insira o Nome do paciente: " );
         String nome = teclado.nextLine();
-        System.out.println("Insira uma opcao referente ao tipo de atendimento: " );
-        System.out.println("0 - CLIENTE COMUM " );    
-        System.out.println("1 - CLIENTE PRIORITARIO (Idosos, gestantes, deficientes, urgencia)" );  
-        int prioridade = teclado.nextInt();
         
         
-       
+               String tipoAtendimento = "Frase e prioridade aleatorios para depois serem definidos no codigo ";
+               int prioridade = 3;
+        try{    
 
+                System.out.println("Insira uma opcao referente ao tipo de atendimento: " );
+                System.out.println("0 - CLIENTE COMUM " );    
+                System.out.println("1 - CLIENTE PRIORITARIO (Idosos, gestantes, deficientes, urgencia)" ); 
+                prioridade = teclado.nextInt();
+
+                if (prioridade == 0){
+                tipoAtendimento = "CLIENTE COMUM";
+                }
+        
+        
+                 else if (prioridade == 1) {
+                
+                tipoAtendimento = "CLIENTE PRIORITARIO";
+                }
+
+                else {System.out.println("Opcao invalida, tente novamente" );}
+        
+}
+       catch(InputMismatchException e){System.out.println("Somente é aceito numeros para a Opcao");  }
+
+       LocalDateTime tempoChegada = LocalDateTime.now();
+       Usuario paciente = new Usuario(nome,tipoAtendimento ,prioridade, tempoChegada );
+       
     }
         
     
