@@ -3,7 +3,7 @@
     import java.util.Scanner; 
     
 
-    public class sistema {
+    public class Sistema {
 
     Scanner teclado = new Scanner(System.in);
     
