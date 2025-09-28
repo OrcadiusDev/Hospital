@@ -13,12 +13,13 @@ LocalDateTime tempoChegada = LocalDateTime.now();
 private String Doutor;
 private String IDdoutor; 
 
-public Usuario(String nome, String tipoAtendimento, int prioridade, LocalDateTime tempoChegada ) {
+public void preencher(String nome, String tipoAtendimento, int prioridade, LocalDateTime tempoChegada) {
+        
         this.nome = nome;
         this.tipoAtendimento = tipoAtendimento;
         this.prioridade = prioridade;
         this.tempoChegada = tempoChegada;
-
+        
     }
 
  /*public Usuario(String Doutor, String IDdoutor ) {

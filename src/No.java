@@ -1,16 +1,17 @@
+
+
 public class No {
+    private Usuario usuario;
+    public No proximo;
 
-    Usuario paciente = new Usuario();
-    No next;
-
-    public No(){
-
-    }
-    public void preencher(Usuario paciente){
-        this.paciente = paciente;
-        this.next = null;
+    public void preencher( Usuario usuario){
+        this.proximo = null;
+        this.usuario = usuario;
     }
     
+    public Usuario getUsuario(){
+        return this.usuario; 
+    }
 
 
 }

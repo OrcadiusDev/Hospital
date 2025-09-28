@@ -3,7 +3,7 @@
     import java.util.Scanner; 
     
 
-    public class sistema {
+    public class Sistema {
 
     Scanner teclado = new Scanner(System.in);
     
@@ -27,7 +27,7 @@ opcao = teclado.nextInt();
 
         switch (opcao){
             case 1:
-                
+                Cadastrar();
                 
                 break;
         case 2:
@@ -93,11 +93,21 @@ opcao = teclado.nextInt();
 }
        catch(InputMismatchException e){System.out.println("Somente é aceito numeros para a Opcao");  }
 
-       LocalDateTime tempoChegada = LocalDateTime.now();
-       Usuario paciente = new Usuario(nome,tipoAtendimento ,prioridade, tempoChegada );
+       
        
     }
-        
+    public void Relatorio(){
+
+        System.out.println((int contadorFilaComum + int contadorFilaPriotitaria) + "estão esperando para serem atendidas");
+//System.out.println(contadorFila + "estão esperando para serem atendidas na fila Comum");
+//System.out.println(contadorFila + "estão esperando para serem atendidas na fila Prioritaria");
+        System.out.println(contadorPilha + "já foram atendidas, sendo elas:");
+        System.out.println(contadorFilaComum + "Pacientes Comuns");
+        System.out.println(contadorFilaPriotitaria + "Pacientes Prioritarios");
+        System.out.println(mediaTempo + "é o tempo medio para ser atendido");        
+        System.out.println();
+
+    }   
     
     
 
