@@ -1,4 +1,5 @@
     import java.time.LocalDateTime;
+    import java.time.Duration;
         import java.util.InputMismatchException;
     import java.util.Scanner; 
     
@@ -6,11 +7,11 @@
     public class Sistema {
 
     Scanner teclado = new Scanner(System.in);
-    
+    FilaEncadeadaComum comum = new FilaEncadeadaComum();
+    FilaEncadeadaPrioritaria prioritaria = new FilaEncadeadaPrioritaria();
+    Usuario usuario = new Usuario();
 
-
-
-
+long tempoMedioAtendimento = 0;
 
 
 
@@ -31,13 +32,13 @@ opcao = teclado.nextInt();
                 
                 break;
         case 2:
-                
+                ChamarProximo();
                 break;
         case 3:
                break;
         
         case 4:
-             
+                Relatorio();
                 break;
         case 5: 
                 break;
@@ -63,14 +64,15 @@ opcao = teclado.nextInt();
         }
 
 
-        public void Cadastrar(){
-         
+        public void Cadastrar()/*Esse metodo é responsavel por cadastrar o paciente corretamente e envialo para a fila que corresponde ao seu tipo de atendimento */
+        {
+        
         System.out.println("Insira o Nome do paciente: " );
         String nome = teclado.nextLine();
+        LocalDateTime tempoChegada = LocalDateTime.now();
         
-        
-               String tipoAtendimento = "Frase e prioridade aleatorios para depois serem definidos no codigo ";
-               int prioridade = 3;
+               String tipoAtendimento = "";
+               int prioridade = -1;
         try{    
 
                 System.out.println("Insira uma opcao referente ao tipo de atendimento: " );
@@ -78,36 +80,88 @@ opcao = teclado.nextInt();
                 System.out.println("1 - CLIENTE PRIORITARIO (Idosos, gestantes, deficientes, urgencia)" ); 
                 prioridade = teclado.nextInt();
 
+                Usuario usuario = new Usuario();
+                LocalDateTime tempoSaida = null;
+                usuario.preencher(nome, tipoAtendimento, prioridade, tempoChegada, tempoSaida);
+
+
                 if (prioridade == 0){
                 tipoAtendimento = "CLIENTE COMUM";
+                        usuario.preencher(nome, tipoAtendimento, prioridade, tempoChegada, tempoSaida);
+                        comum.enqueueComum(usuario);
+                        
                 }
         
         
                  else if (prioridade == 1) {
                 
                 tipoAtendimento = "CLIENTE PRIORITARIO";
+                        usuario.preencher(nome, tipoAtendimento, prioridade, tempoChegada, tempoSaida);
+                        prioritaria.enqueuePrioritaria(usuario);
+                        
                 }
+                
+
+
 
                 else {System.out.println("Opcao invalida, tente novamente" );}
         
 }
-       catch(InputMismatchException e){System.out.println("Somente é aceito numeros para a Opcao");  }
+       catch(InputMismatchException e){System.out.println("Somente é aceito numeros para a Opcao");} 
+ }
+
 
        
-       
-    }
-    public void Relatorio(){
 
-        System.out.println((int contadorFilaComum + int contadorFilaPriotitaria) + "estão esperando para serem atendidas");
-//System.out.println(contadorFila + "estão esperando para serem atendidas na fila Comum");
-//System.out.println(contadorFila + "estão esperando para serem atendidas na fila Prioritaria");
-        System.out.println(contadorPilha + "já foram atendidas, sendo elas:");
-        System.out.println(contadorFilaComum + "Pacientes Comuns");
-        System.out.println(contadorFilaPriotitaria + "Pacientes Prioritarios");
-        System.out.println(mediaTempo + "é o tempo medio para ser atendido");        
+        public void ChamarProximo()/*Esse é o metodo responsavel por indentificar quem deve ser chamado, 
+        caso nao haja ninguem na fila prioritaria, o proximo da fila comum sera atendido*/
+        {
+                if(!prioritaria.isEmptyPrioritaria()){
+                        prioritaria.dequeuePrioritaria();
+                        
+                }
+
+
+                else if (!comum.isEmptyComum()) {
+                        comum.dequeueComum();
+                    
+                }
+
+                else {
+                        System.out.println("Ambas as filas Comum e Prioritaria estao vazias");
+
+                }
+
+
+
+        }
+
+public static long tempoAtendimento(LocalDateTime tempoEntrada,LocalDateTime tempoSaida, long tempoMedioAtendimento){
+        
+
+
+        Duration duracao = Duration.between(tempoEntrada, tempoSaida);
+        tempoMedioAtendimento += duracao.toMinutes();
+                return duracao.toMinutes();
+        }
+
+
+
+public void Relatorio(){
+
+        System.out.println((comum.contadorFilaComum + prioritaria.contadorFilaPrioritaria) + "estão esperando para serem atendidas");
+        System.out.println(comum.contadorFilaComum + "estão esperando para serem atendidas na fila Comum");
+        System.out.println(prioritaria.contadorFilaPrioritaria + "estão esperando para serem atendidas na fila Prioritaria");
+        System.out.println(contadorPilha + "já foram atendidos, sendo eles:");
+        System.out.println(comum.contadorFilaComum + "Pacientes Comuns");
+        System.out.println(prioritaria.contadorFilaPrioritaria + "Pacientes Prioritarios");
+        System.out.println((tempoMedioAtendimento / (comum.contadorFilaComum + prioritaria.contadorFilaPrioritaria)) + "é o tempo medio para ser atendido");        
         System.out.println();
+    }
+    
 
-    }   
+    }
+ 
     
     
 
@@ -119,5 +173,5 @@ opcao = teclado.nextInt();
     
 
 
-}
+
 

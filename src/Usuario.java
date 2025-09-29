@@ -7,19 +7,20 @@ public class Usuario {
 private String nome;
 private String tipoAtendimento;
 private int prioridade;
-//private long tempoChegada foi de arrasta, LocalDateTime é um pacote melhor a se usar ;
 
-LocalDateTime tempoChegada = LocalDateTime.now();
+
+LocalDateTime tempoChegada;
+LocalDateTime tempoSaida;
 private String Doutor;
 private String IDdoutor; 
 
-public void preencher(String nome, String tipoAtendimento, int prioridade, LocalDateTime tempoChegada) {
+public void preencher(String nome, String tipoAtendimento, int prioridade, LocalDateTime tempoChegada, LocalDateTime tempoSaida) {
         
         this.nome = nome;
         this.tipoAtendimento = tipoAtendimento;
         this.prioridade = prioridade;
         this.tempoChegada = tempoChegada;
-        
+        this.tempoSaida = tempoSaida;
     }
 
  /*public Usuario(String Doutor, String IDdoutor ) {
