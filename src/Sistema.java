@@ -5,10 +5,10 @@
     
 
     public class Sistema {
-
+private Pilha pilha = new Pilha();
     Scanner teclado = new Scanner(System.in);
-    FilaEncadeadaComum comum = new FilaEncadeadaComum();
-    FilaEncadeadaPrioritaria prioritaria = new FilaEncadeadaPrioritaria();
+   private FilaEncadeadaComum comum = new FilaEncadeadaComum(pilha);
+    private FilaEncadeadaPrioritaria prioritaria = new FilaEncadeadaPrioritaria(pilha);
     Usuario usuario = new Usuario();
 
 long tempoMedioAtendimento = 0;
@@ -149,13 +149,13 @@ public static long tempoAtendimento(LocalDateTime tempoEntrada,LocalDateTime tem
 
 public void Relatorio(){
 
-        System.out.println((comum.contadorFilaComum + prioritaria.contadorFilaPrioritaria) + "estão esperando para serem atendidas");
+        System.out.println((comum.contadorFilaComum + prioritaria.contadorFilaPrioritaria) + " pessoas estão esperando para serem atendidas");
         System.out.println(comum.contadorFilaComum + "estão esperando para serem atendidas na fila Comum");
         System.out.println(prioritaria.contadorFilaPrioritaria + "estão esperando para serem atendidas na fila Prioritaria");
-        System.out.println(contadorPilha + "já foram atendidos, sendo eles:");
-        System.out.println(comum.contadorFilaComum + "Pacientes Comuns");
-        System.out.println(prioritaria.contadorFilaPrioritaria + "Pacientes Prioritarios");
-        System.out.println((tempoMedioAtendimento / (comum.contadorFilaComum + prioritaria.contadorFilaPrioritaria)) + "é o tempo medio para ser atendido");        
+        System.out.println(pilha.contagemPilha() + "já foram atendidos, sendo eles:");
+       // System.out.println(comum.contadorFilaComum + "Pacientes Comuns");
+        //System.out.println(prioritaria.contadorFilaPrioritaria + "Pacientes Prioritarios");
+        System.out.println(tempoMedioAtendimento / pilha.contagemPilha() + "é o tempo medio para ser atendido");        
         System.out.println();
     }
     

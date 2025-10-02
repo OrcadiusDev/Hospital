@@ -1,5 +1,3 @@
-
-
 public class No {
     private Usuario usuario;
     public No proximo;

@@ -1,9 +1,15 @@
 public class FilaEncadeadaComum {
+   private Pilha pilha;
+    Usuario usuario = new Usuario();
     
     No head = null;
     No tail = null;
     int contadorFilaComum = 0;
-
+    
+    public FilaEncadeadaComum(Pilha pilha){
+        this.pilha = pilha;
+    }
+    
     public boolean isEmptyComum(){
         if (contadorFilaComum == 0){
             return true;
@@ -38,6 +44,8 @@ public class FilaEncadeadaComum {
             tail = null;
         }
         System.out.println(usuarioRemovido + "foi atendido");
+        Atendimento(usuarioRemovido);
+        pilha.AddTopo(usuarioRemovido);
         contadorFilaComum--;
         return usuarioRemovido;
 
@@ -51,6 +59,11 @@ public class FilaEncadeadaComum {
 
         return head.getUsuario();
     }
+
+    public String Atendimento(Usuario usuarioRemovido){
+        String infoAtendimento = (usuarioRemovido +" Foi consultado pelo Dr " + usuario.getDoutor());
+        return infoAtendimento;
+}
 
 
 

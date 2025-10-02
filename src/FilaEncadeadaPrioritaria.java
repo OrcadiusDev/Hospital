@@ -1,7 +1,16 @@
 public class FilaEncadeadaPrioritaria {
+    private Pilha pilha;
+    Usuario usuario = new Usuario();
+    
 No head = null;
     No tail = null;
     int contadorFilaPrioritaria = 0;
+
+
+ public FilaEncadeadaPrioritaria(Pilha pilha){
+        this.pilha = pilha;
+    }
+
 
     public boolean isEmptyPrioritaria(){
         if (contadorFilaPrioritaria == 0){
@@ -37,6 +46,8 @@ No head = null;
             tail = null;
         }
         System.out.println(usuarioRemovido + "foi atendido");
+        Atendimento(usuarioRemovido);
+        pilha.AddTopo(usuarioRemovido);
         contadorFilaPrioritaria--;
         return usuarioRemovido;
 
@@ -51,7 +62,10 @@ No head = null;
         return head.getUsuario();
     }
 
-
+public String Atendimento(Usuario usuarioRemovido){
+        String infoAtendimento = (usuarioRemovido +" Foi consultado pelo Dr " + usuario.getDoutor());
+        return infoAtendimento;
+}
 
 
 
