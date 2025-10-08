@@ -1,14 +1,18 @@
+import java.time.LocalDateTime;
+
 public class FilaEncadeadaPrioritaria {
-    private Pilha pilha;
+    private Pilha pilha;//a pilha unica da classe Sistema é referenciada aqui, e todos os devidos metodos manipulam somente essa pilha
+
     Usuario usuario = new Usuario();
     
-No head = null;
+    No head = null;
     No tail = null;
     int contadorFilaPrioritaria = 0;
+    private final Sistema sistema;
 
-
- public FilaEncadeadaPrioritaria(Pilha pilha){
+ public FilaEncadeadaPrioritaria(Pilha pilha, Sistema sistema){
         this.pilha = pilha;
+        this.sistema = sistema;
     }
 
 
@@ -45,9 +49,21 @@ No head = null;
         if(isEmptyPrioritaria()){
             tail = null;
         }
-        System.out.println(usuarioRemovido + "foi atendido");
+        usuarioRemovido.setTempoSaida(LocalDateTime.now());
+
+        long tempoAtendimentoAtual = sistema.calcularTempoAtendimento(usuarioRemovido);//variavel de cada paciente que guarda o tempo que demorou até ele ser atendido, aqui ela só recebe o que o metodo calcularTempoAtendimento faz
+
+        sistema.tempoTotalAtendimento += tempoAtendimentoAtual;// a variavel inicial tempoTotalAtendimentos(usada para o calculo de media de tempo de atendimento) recebe o valor desse ultimo atendimento e soma com o valor que ja tinha
+
+
+
+        System.out.println("Atendido na fila Comum: "+ usuarioRemovido );
+        System.out.println("Tempo de atendimento:"+ tempoAtendimentoAtual + " minuto");//somente o tempo de atendimento do usuario mencionado acima
+
         Atendimento(usuarioRemovido);
         pilha.AddTopo(usuarioRemovido);
+        
+        
         contadorFilaPrioritaria--;
         return usuarioRemovido;
 

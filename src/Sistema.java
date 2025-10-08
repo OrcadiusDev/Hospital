@@ -2,28 +2,42 @@
     import java.time.Duration;
         import java.util.InputMismatchException;
     import java.util.Scanner; 
-    
+    //as bibliotecas Time sao usadas para salvar em uma variavel o horario atual em que ocorre determinada açao, e depois é tirado a diferença
 
     public class Sistema {
-private Pilha pilha = new Pilha();
+private Pilha pilha = new Pilha();//Criando aqui essa pilha, ela é referenciada em outras classes para impedir de criar mais de uma e gerar problemas no historico
+
+
+
     Scanner teclado = new Scanner(System.in);
-   private FilaEncadeadaComum comum = new FilaEncadeadaComum(pilha);
-    private FilaEncadeadaPrioritaria prioritaria = new FilaEncadeadaPrioritaria(pilha);
+
+
+
+   private FilaEncadeadaComum comum = new FilaEncadeadaComum(pilha,this);//aqui Pilha é passado como parametro a classe que usara ela
+
+    private FilaEncadeadaPrioritaria prioritaria = new FilaEncadeadaPrioritaria(pilha,this);//o mesmo acontece ao referenciar a pilha aqui
+
     Usuario usuario = new Usuario();
 
-long tempoMedioAtendimento = 0;
+    
+    
+public static long tempoTotalAtendimento = 0;
 
 
 
     public void  Menu(){
-        int opcao;
+
+        int opcao = -1;
         do{
-        System.out.println("Bem vindo ao Hospital, digite o numero correspondente a opcao desejada");
+        try{
+        
+        System.out.println("Bem vindo ao Hospital, digite o número correspondente a opcao desejada");
 System.out.println("1 - Cadastrar Paciente");
-System.out.println("2 - Chamar proximo Paciente");
-System.out.println("3 - Excluir ultimo Cadastro");
-System.out.println("4 - Exibir relatorio de dados");
-System.out.println("5 - Fechar programa");
+System.out.println("2 - Chamar próximo Paciente");
+System.out.println("3 - Excluir ultimo paciente do histórico");
+System.out.println("4 - Exibir relatório de dados");
+System.out.println("5 - Exibir histórico de atendimentos completo");
+System.out.println("6 - Fechar programa");
 opcao = teclado.nextInt();
 
         switch (opcao){
@@ -33,24 +47,37 @@ opcao = teclado.nextInt();
                 break;
         case 2:
                 ChamarProximo();
+                
                 break;
         case 3:
+                pilha.removeTopo();
                break;
+               
         
         case 4:
                 Relatorio();
                 break;
         case 5: 
-                break;
 
+                pilha.exibirPilha();
+                break;
+        case 6:
+                System.out.println("Fechando Programa...");
+                break;
         
 
 
         default:
-        System.out.println("Opcao invalida, tente novamente");
-        }
-        }while(opcao != 5);   
+        System.out.println("Opcao inválida, tente novamente");
+
         
+
+}}catch(InputMismatchException e ){
+        teclado.nextLine();
+        System.out.println("Digite uma opção valida");}
+        
+        }while(opcao != 6);   
+
 
 
         }
@@ -66,7 +93,7 @@ opcao = teclado.nextInt();
 
         public void Cadastrar()/*Esse metodo é responsavel por cadastrar o paciente corretamente e envialo para a fila que corresponde ao seu tipo de atendimento */
         {
-        
+        teclado.nextLine();
         System.out.println("Insira o Nome do paciente: " );
         String nome = teclado.nextLine();
         LocalDateTime tempoChegada = LocalDateTime.now();
@@ -75,9 +102,9 @@ opcao = teclado.nextInt();
                int prioridade = -1;
         try{    
 
-                System.out.println("Insira uma opcao referente ao tipo de atendimento: " );
-                System.out.println("0 - CLIENTE COMUM " );    
-                System.out.println("1 - CLIENTE PRIORITARIO (Idosos, gestantes, deficientes, urgencia)" ); 
+                System.out.println("Insira uma opção referente ao tipo de atendimento: " );
+                System.out.println("0 - PACIENTE COMUM " );    
+                System.out.println("1 - PACIENTE PRIORITÁRIO (Idosos, gestantes, deficientes, urgência)" ); 
                 prioridade = teclado.nextInt();
 
                 Usuario usuario = new Usuario();
@@ -85,8 +112,9 @@ opcao = teclado.nextInt();
                 usuario.preencher(nome, tipoAtendimento, prioridade, tempoChegada, tempoSaida);
 
 
-                if (prioridade == 0){
-                tipoAtendimento = "CLIENTE COMUM";
+                if (prioridade == 0) {
+
+                tipoAtendimento = "PACIENTE COMUM";
                         usuario.preencher(nome, tipoAtendimento, prioridade, tempoChegada, tempoSaida);
                         comum.enqueueComum(usuario);
                         
@@ -95,7 +123,7 @@ opcao = teclado.nextInt();
         
                  else if (prioridade == 1) {
                 
-                tipoAtendimento = "CLIENTE PRIORITARIO";
+                tipoAtendimento = "PACIENTE PRIORITARIO";
                         usuario.preencher(nome, tipoAtendimento, prioridade, tempoChegada, tempoSaida);
                         prioritaria.enqueuePrioritaria(usuario);
                         
@@ -104,10 +132,14 @@ opcao = teclado.nextInt();
 
 
 
-                else {System.out.println("Opcao invalida, tente novamente" );}
+                else {System.out.println("Opção inválida, tente novamente" );}
+        usuario.setDoutor("Walter White");
+
         
 }
-       catch(InputMismatchException e){System.out.println("Somente é aceito numeros para a Opcao");} 
+       catch(InputMismatchException e){
+        teclado.nextLine();
+        System.out.println("Somente é aceito números para a Opção");} 
  }
 
 
@@ -131,32 +163,39 @@ opcao = teclado.nextInt();
                         System.out.println("Ambas as filas Comum e Prioritaria estao vazias");
 
                 }
-
-
+                
+                
 
         }
 
-public static long tempoAtendimento(LocalDateTime tempoEntrada,LocalDateTime tempoSaida, long tempoMedioAtendimento){
+public long calcularTempoAtendimento(Usuario usuario){//este é o metodo responsavel por calcular o tempo de atendimento, ou seja, a diferença entre o horario de inicio e o de saida, e devolver isso em minutos
+{
         
+        if(usuario.getTempoChegada() == null || usuario.getTempoSaida() == null){return 0;}
 
 
-        Duration duracao = Duration.between(tempoEntrada, tempoSaida);
-        tempoMedioAtendimento += duracao.toMinutes();
+        Duration duracao = Duration.between(usuario.getTempoChegada(), usuario.getTempoSaida());
+        
                 return duracao.toMinutes();
-        }
 
+        }
+}
 
 
 public void Relatorio(){
 
-        System.out.println((comum.contadorFilaComum + prioritaria.contadorFilaPrioritaria) + " pessoas estão esperando para serem atendidas");
-        System.out.println(comum.contadorFilaComum + "estão esperando para serem atendidas na fila Comum");
-        System.out.println(prioritaria.contadorFilaPrioritaria + "estão esperando para serem atendidas na fila Prioritaria");
-        System.out.println(pilha.contagemPilha() + "já foram atendidos, sendo eles:");
-       // System.out.println(comum.contadorFilaComum + "Pacientes Comuns");
-        //System.out.println(prioritaria.contadorFilaPrioritaria + "Pacientes Prioritarios");
-        System.out.println(tempoMedioAtendimento / pilha.contagemPilha() + "é o tempo medio para ser atendido");        
-        System.out.println();
+        System.out.println("No total " + (comum.contadorFilaComum + prioritaria.contadorFilaPrioritaria) + " pessoas estão esperando para serem atendidas");
+        System.out.println(comum.contadorFilaComum + " pessoas estão esperando para serem atendidas na fila Comum");
+        System.out.println(prioritaria.contadorFilaPrioritaria + " pessoas estão esperando para serem atendidas na fila Prioritaria");
+        System.out.println( "Total de pacientes atendidos: "+ pilha.contagemPilha() );
+
+        if(pilha.contagemPilha() >= 1)//para não exibir tempo 0 quando ninguem foi atendido ainda, retorna somente um texto para informar a ausencia de pacientes atendidos para realizar o calculo
+        {
+                double mediaTempoAtendimento = (double)tempoTotalAtendimento / pilha.contagemPilha();
+        System.out.printf("%.2f minutos é o tempo médio para ser atendido\n", mediaTempoAtendimento); }
+
+        else{System.out.println("Aguardando atendimentos para calcular o tempo médio de atendimento");}      
+       
     }
     
 

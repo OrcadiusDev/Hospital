@@ -1,4 +1,5 @@
 
+
 import java.time.LocalDateTime;
 
   
@@ -23,12 +24,18 @@ public void preencher(String nome, String tipoAtendimento, int prioridade, Local
         this.tempoSaida = tempoSaida;
     }
 
- /*public Usuario(String Doutor, String IDdoutor ) {
-        this.Doutor = Doutor;
-        this.IDdoutor = IDdoutor;
+@Override
+public String toString()//metodo toString retorna um valor mais agradavel e compreenssivel para o leitor de quem foi atendido, seu tipo de atendimento e o medico responsavel em uma linha de texto
+{
 
-    }
-*/
+    return "\n" + "Nome do Paciente: " + getNome() + " | Tipo de atendimento: " + getTipoAtendimento() + " | Médico responsável: " + getDoutor() + "\n";
+}
+
+
+
+
+
+ 
  public String getNome() {
         return nome;
     }
@@ -49,18 +56,12 @@ public void preencher(String nome, String tipoAtendimento, int prioridade, Local
         return prioridade;
     }
 
-    /*public void setPrioridade(int prioridade) {
-        this.prioridade = prioridade;
-    }
-    */
+    
     public LocalDateTime getTempoChegada() {
         return tempoChegada;
     }
 
-    /* public void setTempoChegada(LocalDateTime tempoChegada) {
-        this.tempoChegada = tempoChegada;
-    }
-    */
+    
     public String getDoutor() {
         return Doutor;
     }
@@ -75,6 +76,18 @@ public void preencher(String nome, String tipoAtendimento, int prioridade, Local
 
     public void setIDdoutor(String IDdoutor) {
         this.IDdoutor = IDdoutor;
+    }
+
+    public void setTempoChegada(LocalDateTime tempoChegada) {
+        this.tempoChegada = tempoChegada;
+    }
+
+    public LocalDateTime getTempoSaida() {
+        return tempoSaida;
+    }
+
+    public void setTempoSaida(LocalDateTime tempoSaida) {
+        this.tempoSaida = tempoSaida;
     }
 
 }

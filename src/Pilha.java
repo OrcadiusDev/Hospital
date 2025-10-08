@@ -38,6 +38,29 @@ public class Pilha {
     } 
     }
 
+
+    public void exibirPilha()//analisa se o historico esta vazio, se sim retorna somente isso, caso contrario exibe todos os pacientes ja atendidos
+    {
+        
+        if(!isEmpty()){
+        System.out.println("---Inicio do Historico---");
+        No temporario = topo;
+        
+        while(temporario != null)
+        {
+            System.out.println(temporario.getUsuario());
+            temporario = temporario.proximo;
+            
+        }
+        System.out.println("---Fim do Historico---");
+        }
+        else{ System.out.println("O historico está vazio");}
+    }
+
+
+
+
+
     public int contagemPilha(){
         return contadorPilha;
     }
